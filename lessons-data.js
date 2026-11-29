@@ -1376,6 +1376,50 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'st6',
+  file: 'lessons/st6a.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 6: Correlation and Regression',
+  lessons: [
+    { id: 'st-6-1', title: '6.1 Correlation: measuring how two numbers move together', ex: 5 }
+  ]
+});
+
+MODULES.push({
+  id: 'st6-b',
+  file: 'lessons/st6b.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 6: Correlation and Regression',
+  lessons: [
+    { id: 'st-6-2', title: '6.2 Simple linear regression: the best straight line', ex: 5 }
+  ]
+});
+
+MODULES.push({
+  id: 'st6-c',
+  file: 'lessons/st6c.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 6: Correlation and Regression',
+  lessons: [
+    { id: 'st-6-3', title: '6.3 Judging a model: R squared, residuals and honest testing', ex: 5 }
+  ]
+});
+
+MODULES.push({
+  id: 'st6-d',
+  file: 'lessons/st6d.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 6: Correlation and Regression',
+  lessons: [
+    { id: 'st-6-4', title: '6.4 Multiple regression: using several predictors at once', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'm2', track: 'sql', title: 'Module 2: SQL Foundations' },
   { id: 'm3', track: 'sql', title: 'Module 3: Joins, the Heart of Relational Analysis' },
