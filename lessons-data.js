@@ -1420,6 +1420,50 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'st7',
+  file: 'lessons/st7a.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 7: A/B Testing and Experiments',
+  lessons: [
+    { id: 'st-7-1', title: '7.1 Why experiments? Randomisation and designing a test', ex: 5 }
+  ]
+});
+
+MODULES.push({
+  id: 'st7-b',
+  file: 'lessons/st7b.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 7: A/B Testing and Experiments',
+  lessons: [
+    { id: 'st-7-2', title: '7.2 Analysing an A/B test: from data to a decision', ex: 5 }
+  ]
+});
+
+MODULES.push({
+  id: 'st7-c',
+  file: 'lessons/st7c.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 7: A/B Testing and Experiments',
+  lessons: [
+    { id: 'st-7-3', title: '7.3 Sample size, test duration and the peeking problem', ex: 5 }
+  ]
+});
+
+MODULES.push({
+  id: 'st7-d',
+  file: 'lessons/st7d.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 7: A/B Testing and Experiments',
+  lessons: [
+    { id: 'st-7-4', title: '7.4 When experiments go wrong: traps and honest checks', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'm2', track: 'sql', title: 'Module 2: SQL Foundations' },
   { id: 'm3', track: 'sql', title: 'Module 3: Joins, the Heart of Relational Analysis' },
