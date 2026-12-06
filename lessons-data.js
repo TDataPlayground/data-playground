@@ -1486,6 +1486,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'st8-c',
+  file: 'lessons/st8c.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 8: Statistics in Practice',
+  lessons: [
+    { id: 'st-8-3', title: '8.3 Case study: when your best customers “fall” and your worst “recover”', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'm2', track: 'sql', title: 'Module 2: SQL Foundations' },
   { id: 'm3', track: 'sql', title: 'Module 3: Joins, the Heart of Relational Analysis' },
