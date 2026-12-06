@@ -1497,6 +1497,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'st8-d',
+  file: 'lessons/st8d.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 8: Statistics in Practice',
+  lessons: [
+    { id: 'st-8-4', title: '8.4 Capstone: build your own analysis tool, then write the report', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'm2', track: 'sql', title: 'Module 2: SQL Foundations' },
   { id: 'm3', track: 'sql', title: 'Module 3: Joins, the Heart of Relational Analysis' },
