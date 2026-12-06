@@ -153,32 +153,38 @@ for label, mask in baselines:
     type: `explain`,
     title: `Question 1: is the rise real? Shuffle first, then the formula`,
     body: `<p>The method choice comes from the three questions of Lesson 8.1: we want to know if a <i>rate</i> differs between <i>two periods</i>, the outcome is a yes/no category, and we have thousands of orders. That is a job for the <b>shuffling test</b> (Lesson 5.1) or the <b>chi-square test</b> (Lesson 5.3). They give the same answer, and it helps to see both.</p>
-<p><b>The shuffling idea in plain words.</b> Imagine 10,000 slips of paper, one for each order. On each slip, two facts: cancelled or not, and “2026” or “earlier”. Now suppose the “2026” tag had nothing to do with cancelling. Then we could shuffle the tags between the slips and nothing would change. So we shuffle the tags 5,000 times, and each time we measure the gap in cancellation rate between the fake “2026” group and the fake “earlier” group. That gives us 5,000 gaps that luck alone produces. If our real gap sits far outside them, luck is a poor explanation.</p>`
+<p><b>The shuffling idea in plain words.</b> Imagine a deck of 10,000 cards, one for each order. A card shows 1 if the order was cancelled and 0 if not. The real 2026 orders are a pile of 1,406 cards, and 92 of them show a 1. Now suppose “2026” had nothing to do with cancelling. Then any 1,406 cards would be just as likely to form that pile. So we shuffle the whole deck, deal 1,406 cards onto a fake “2026” pile, and measure the gap in cancellation rate between the fake 2026 pile and the other cards. We do this 5,000 times. That gives us 5,000 gaps that luck alone produces. If our real gap sits far outside them, luck is a poor explanation.</p>`
   },
   {
     type: `try`,
     title: `Shuffle the 2026 tag 5,000 times`,
     body: `<p><b>Reading the code, line by line</b></p><ol>
 <li><code>rng = np.random.default_rng(82)</code> A random number generator with a fixed starting point (the seed, 82), so the result repeats every time you run it.</li>
-<li><code>cancelled = order_book["cancelled"].to_numpy()</code> and <code>in_2026 = ...to_numpy()</code> The two columns as plain arrays, which makes shuffling fast.</li>
-<li><code>observed = cancelled[in_2026].mean() - cancelled[~in_2026].mean()</code> The real gap: the 2026 rate minus the earlier rate. Using a True/False array inside square brackets picks the matching rows.</li>
+<li><code>cancelled = order_book["cancelled"].to_numpy()</code> The deck: one 1 or 0 per order, as a plain array, which makes shuffling fast. <code>in_2026</code> is the matching True/False array.</li>
+<li><code>n_2026</code> is the size of the 2026 pile (1,406), <code>n_before</code> is the number of other cards, and <code>total_cancelled</code> is how many cards in the whole deck show a 1.</li>
+<li><code>observed = cancelled[in_2026].mean() - cancelled[~in_2026].mean()</code> The real gap: the 2026 rate minus the earlier rate. Using a True/False array inside square brackets picks the matching cards.</li>
 <li><code>gaps = np.empty(5000)</code> An empty array with room for 5,000 numbers.</li>
 <li><code>for i in range(5000):</code> Repeat the next three lines 5,000 times.</li>
-<li><code>shuffled = rng.permutation(in_2026)</code> Mixes up the 2026 tags between orders. Same number of Trues, now in random places.</li>
-<li><code>gaps[i] = ...</code> The gap in cancellation rate between the fake groups, saved as number <code>i</code>.</li>
-<li><code>(np.abs(gaps) &gt;= abs(observed)).sum()</code> Counts the shuffles whose gap, in either direction, is at least as big as the real one. <code>abs</code> ignores the sign, so we count both bigger rises and bigger falls.</li>
-<li>Dividing that count by 5000 gives the shuffle p-value.</li></ol>
-<p><b>Reading the result.</b> The real gap is 1.46 percentage points. Only about 2 shuffles in 100 produce a gap that big by luck alone. The p-value is about 0.023, which is below 0.05. So the rise is unlikely to be pure luck. The histogram shows it: the gold line sits at the far edge of the crowd of lucky gaps.</p>`,
+<li><code>deck = rng.permutation(cancelled)</code> Shuffles the whole deck into a random order.</li>
+<li><code>in_pile = deck[:n_2026].sum()</code> Deals the first 1,406 cards onto the fake 2026 pile and counts how many show a 1.</li>
+<li><code>gaps[i] = in_pile / n_2026 - (total_cancelled - in_pile) / n_before</code> The rate in the fake 2026 pile, minus the rate in the other cards (the cancelled cards that are left over, divided by the number of other cards). That is the gap luck produced, saved as number <code>i</code>.</li>
+<li><code>(np.abs(gaps) &gt;= abs(observed)).sum()</code> Counts the shuffles whose gap, in either direction, is at least as big as the real one. <code>abs</code> ignores the sign, so we count both bigger rises and bigger falls. Dividing that count by 5000 gives the shuffle p-value.</li></ol>
+<p><b>Reading the result.</b> The real gap is 1.46 percentage points. Only about 2 shuffles in 100 produce a gap that big by luck alone. The p-value is about 0.02, which is below 0.05. So the rise is unlikely to be pure luck. The histogram shows it: the gold line sits at the far edge of the crowd of lucky gaps.</p>`,
     code: `rng = np.random.default_rng(82)
 cancelled = order_book["cancelled"].to_numpy()
 in_2026 = order_book["in_2026"].to_numpy()
+
+n_2026 = int(in_2026.sum())
+n_before = len(cancelled) - n_2026
+total_cancelled = cancelled.sum()
 
 observed = cancelled[in_2026].mean() - cancelled[~in_2026].mean()
 
 gaps = np.empty(5000)
 for i in range(5000):
-    shuffled = rng.permutation(in_2026)
-    gaps[i] = cancelled[shuffled].mean() - cancelled[~shuffled].mean()
+    deck = rng.permutation(cancelled)
+    in_pile = deck[:n_2026].sum()
+    gaps[i] = in_pile / n_2026 - (total_cancelled - in_pile) / n_before
 
 as_big = int((np.abs(gaps) >= abs(observed)).sum())
 print("Observed gap (percentage points):", round(observed * 100, 2))
@@ -202,7 +208,7 @@ plt.tight_layout()
     title: `Your turn: the chi-square version`,
     body: `<p>Build the table of counts with <code>pd.crosstab(order_book["in_2026"], order_book["cancelled"])</code>, run <code>stats.chi2_contingency</code> with <code>correction=False</code>, and print the p-value rounded to 4 decimals.</p>
 <p>Your output should be <code>0.0235</code>.</p>
-<p><b>Think before you type:</b> the formula route (0.0235) and the shuffle route (about 0.023) agree. That is not a coincidence. Chi-square is a clever shortcut for what 5,000 shuffles do by brute force. When two methods agree, you can trust the answer more.</p>
+<p><b>Think before you type:</b> the formula route (0.0235) and the shuffle route (about 0.02) agree. That is not a coincidence. Chi-square is a clever shortcut for what 5,000 shuffles do by brute force. When two methods agree, you can trust the answer more.</p>
 <p><b>Python connection:</b> <code>stats.chi2_contingency(table)</code> returns four things in a row. Putting <code>[1]</code> after it keeps only the second one, the p-value.</p>`,
     starter: `# order_book and stats are already loaded
 
@@ -329,38 +335,46 @@ print("Corrected threshold:", round(0.05 / len(scan), 4))
     type: `try`,
     title: `1,000 scans in a world where nothing changed`,
     body: `<p><b>Reading the code, line by line</b></p><ol>
-<li><code>masks = []</code> and the two loops build one True/False array for each of the 14 slices. Each array marks which orders belong to that slice.</li>
-<li><code>def fast_p(mask, labels):</code> A quicker version of the p-value tool. It takes a slice mask and a set of 2026 tags.</li>
-<li><code>n_new = (mask &amp; labels).sum()</code> The number of orders that are in the slice <b>and</b> tagged 2026. <code>n_old</code> is the same for the earlier orders. <code>c_new</code> and <code>c_old</code> count the cancelled ones in each.</li>
-<li><code>pooled = (c_new + c_old) / (n_new + n_old)</code> The cancellation rate of the slice with both periods mixed. This is the rate we would expect if there were no difference.</li>
-<li><code>se = np.sqrt(pooled * (1 - pooled) * (1 / n_new + 1 / n_old))</code> How much the gap between the two rates would wobble by luck alone.</li>
-<li><code>z = (c_new / n_new - c_old / n_old) / se</code> The real gap measured in units of that wobble.</li>
-<li><code>2 * stats.norm.sf(abs(z))</code> Turns the z-score into a two-sided p-value. It matches the chi-square result (for Delivery Coordinators it gives 0.0006 as well).</li>
-<li><code>best[i] = min(fast_p(mask, shuffled) for mask in masks)</code> For shuffle number <code>i</code>, run all 14 slices and keep only the smallest p-value, the “best” slice that luck found.</li></ol>
-<p><b>Reading the result.</b> In about half of the luck-only worlds (roughly 485 of 1,000), the scan still finds at least one slice with p below 0.05. A single “significant” slice in a scan of 14 means very little. But a slice as extreme as Delivery Coordinators (p = 0.0006) turns up in fewer than 1 world in 100. That is a different kind of evidence.</p>`,
-    code: `rng = np.random.default_rng(83)
+<li><code>rows</code> and the two loops build one True/False array for each of the 14 slices. <code>slices = np.array(rows, dtype=float)</code> stacks them into one grid of 14 rows (one per slice) and 10,000 columns (one per order), with 1 where the order belongs to the slice and 0 where it does not.</li>
+<li><code>slice_orders = slices.sum(axis=1)</code> Adds along each row: the number of orders in each slice. <code>slice_cancelled = slices @ cancelled</code> The <code>@</code> sign multiplies the grid by the cancelled array and adds up, which gives the number of cancelled orders in each slice, all 14 at once.</li>
+<li><code>def smallest_p(tags):</code> Takes one set of 2026 tags (1 or 0 per order) and returns the smallest p-value among the 14 slices.</li>
+<li><code>n_new = slices @ tags</code> The number of 2026-tagged orders in each slice. <code>c_new = slices @ (tags * cancelled)</code> The number of 2026-tagged orders that were cancelled in each slice. <code>n_old</code> and <code>c_old</code> are what is left over for the earlier orders.</li>
+<li><code>pooled = slice_cancelled / slice_orders</code> The cancellation rate of each slice with both periods mixed. This is the rate we would expect if there were no difference.</li>
+<li><code>se = np.sqrt(pooled * (1 - pooled) * (1 / n_new + 1 / n_old))</code> How much the gap between the two rates would wobble by luck alone. <code>z = ...</code> is the real gap measured in units of that wobble.</li>
+<li><code>special.erfc(np.abs(z) / np.sqrt(2))</code> Turns each z-score into a two-sided p-value. It matches the chi-square result. Then <code>.min()</code> keeps the smallest of the 14.</li>
+<li><code>best[i] = smallest_p(rng.permutation(real_tags))</code> Shuffles the 2026 tags, so 2026 means nothing, runs the whole scan, and saves the best slice luck could find. The loop does this 1,000 times.</li></ol>
+<p><b>Reading the result.</b> The first line prints 0.0006, the smallest p-value in the real data. In about half of the luck-only worlds (roughly 485 of 1,000), the scan still finds at least one slice with p below 0.05. A single “significant” slice in a scan of 14 means very little. But a slice as extreme as Delivery Coordinators (p = 0.0006) turns up in fewer than 1 world in 100. That is a different kind of evidence.</p>`,
+    code: `from scipy import special
+
+rng = np.random.default_rng(83)
 cancelled = order_book["cancelled"].to_numpy()
 in_2026 = order_book["in_2026"].to_numpy()
 
-masks = []
+rows = []
 for column in ["country", "payment_method", "role"]:
     for value in sorted(order_book[column].unique()):
-        masks.append((order_book[column] == value).to_numpy())
+        rows.append((order_book[column] == value).to_numpy())
 
-def fast_p(mask, labels):
-    n_new = (mask & labels).sum()
-    n_old = (mask & ~labels).sum()
-    c_new = cancelled[mask & labels].sum()
-    c_old = cancelled[mask & ~labels].sum()
-    pooled = (c_new + c_old) / (n_new + n_old)
+slices = np.array(rows, dtype=float)
+slice_orders = slices.sum(axis=1)
+slice_cancelled = slices @ cancelled
+
+def smallest_p(tags):
+    n_new = slices @ tags
+    c_new = slices @ (tags * cancelled)
+    n_old = slice_orders - n_new
+    c_old = slice_cancelled - c_new
+    pooled = slice_cancelled / slice_orders
     se = np.sqrt(pooled * (1 - pooled) * (1 / n_new + 1 / n_old))
     z = (c_new / n_new - c_old / n_old) / se
-    return 2 * stats.norm.sf(abs(z))
+    return special.erfc(np.abs(z) / np.sqrt(2)).min()
+
+real_tags = in_2026.astype(float)
+print("Smallest p-value with the real 2026 tags:", round(smallest_p(real_tags), 4))
 
 best = np.empty(1000)
 for i in range(1000):
-    shuffled = rng.permutation(in_2026)
-    best[i] = min(fast_p(mask, shuffled) for mask in masks)
+    best[i] = smallest_p(rng.permutation(real_tags))
 
 print("Luck-only worlds where some slice reached p below 0.05:", int((best < 0.05).sum()), "of 1000")
 print("Luck-only worlds where some slice reached p of 0.0006 or lower:", int((best <= 0.0006).sum()), "of 1000")
@@ -476,7 +490,7 @@ print(round(stats.chi2_contingency(table, correction=False)[1], 4))
     title: `The recommendation, the report, and what to take away`,
     body: `<p>Now you can answer all four of the Operations Director's questions. Notice that the report is short, honest about what it does not know, and ends with an action.</p>
 <table class="mini"><tr><th>Question</th><th>Answer</th></tr>
-<tr><td>1. Is it real?</td><td>Yes, probably. Cancellations were 6.54% in January to June 2026 against 5.08% before (p = 0.023, checked two ways).</td></tr>
+<tr><td>1. Is it real?</td><td>Yes, probably. Cancellations were 6.54% in January to June 2026 against 5.08% before (p = 0.0235 by chi-square and about 0.02 by shuffling).</td></tr>
 <tr><td>2. How big?</td><td>About 20 extra cancelled orders in six months, worth roughly 3.2 million, about 1.4% of the half-year's payments. The true size could be anywhere from about 1 to 40 extra orders (interval 0.08 to 2.83 points).</td></tr>
 <tr><td>3. Where?</td><td>Mostly Delivery Coordinators: 10.0% against 4.9% before, in both quarters, spread across 22 of 40 people. Everyone else shows no clear rise (5.13% to 5.68%, p = 0.44). Of 14 slices checked, only this one passes the corrected threshold (0.0036). Bank Transfer (p = 0.048) and South Africa (p = 0.067) are not findings.</td></tr>
 <tr><td>4. What to do?</td><td>Investigate the delivery coordination process: what changed in late 2025 or early 2026 (procedures, staffing, workload, how cancellations are recorded)? Do not act on Bank Transfer or South Africa. Re-check in three months with one planned question: “did coordinator cancellations come down?”</td></tr></table>
