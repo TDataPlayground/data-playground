@@ -1464,6 +1464,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'st8',
+  file: 'lessons/st8a.js',
+  v: 1,
+  track: 'statistics',
+  title: 'Module 8: Statistics in Practice',
+  lessons: [
+    { id: 'st-8-1', title: '8.1 Before any test: can you trust the data, and which method fits?', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'm2', track: 'sql', title: 'Module 2: SQL Foundations' },
   { id: 'm3', track: 'sql', title: 'Module 3: Joins, the Heart of Relational Analysis' },
