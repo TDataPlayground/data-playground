@@ -12,15 +12,14 @@
 
 ## The learning path
 
-Eight tracks that follow the book *The Complete Data Analyst*, from your first question to presenting to executives. Two are complete and a third is in progress, with **93 lessons, 455 exercises and 218 knowledge checks** so far.
-
+Eight tracks that follow the book *The Complete Data Analyst*, from your first question to presenting to executives. Three are complete, with **109 lessons, 535 exercises and 270 knowledge checks** so far.
 | # | Track | Status |
 |---|-------|--------|
 | 1 | Analyst Foundations | Coming soon |
 | 2 | Spreadsheets | Coming soon |
 | 3 | SQL for Data Analysis | **Live: 38 lessons, 180 exercises** |
 | 4 | Python for Data Analysis | **Live: 39 lessons, 195 exercises** |
-| 5 | Statistics and Probability | **In progress: 16 lessons, 80 exercises (Modules 1 to 4 of 8)** |
+| 5 | Statistics and Probability | **Live: 32 lessons, 160 exercises** |
 | 6 | Visualisation and Storytelling | Coming soon |
 | 7 | Advanced Analytics | Coming soon |
 | 8 | The Professional Analyst | Coming soon |
@@ -46,7 +45,7 @@ The Python track takes you from your first line of code to an automated reportin
 
 ### Statistics and Probability
 
-The Statistics track teaches you to separate signal from noise, using real TradeFlow questions such as "is that drop in revenue real?" and "how long do deliveries really take?". Modules 1 to 4 are live. Hypothesis testing, correlation and regression, A/B testing and statistics in practice are coming next.
+The Statistics track teaches you to separate signal from noise, using real TradeFlow questions such as "is that drop in revenue real?" and "how long do deliveries really take?". All eight modules are live, from your first mean and median to a complete, tested analysis tool of your own.
 
 | Module | Topic | Lessons |
 |--------|-------|--------:|
@@ -54,7 +53,10 @@ The Statistics track teaches you to separate signal from noise, using real Trade
 | 2 | Probability: events, conditional probability, Bayes and expected value | 4 |
 | 3 | Distributions: Binomial, Poisson, the normal curve and skewed data | 4 |
 | 4 | Estimation: sampling, the Central Limit Theorem, confidence intervals and the bootstrap | 4 |
-| 5 to 8 | Hypothesis testing, correlation and regression, A/B testing, statistics in practice | Coming soon |
+| 5 | Hypothesis testing: the logic of p-values, comparing averages, testing proportions and categories, and how tests go wrong | 4 |
+| 6 | Correlation and regression: correlation, the best straight line, judging a model, and several predictors at once | 4 |
+| 7 | A/B testing: designing experiments, analysing a test, sample size and peeking, and traps | 4 |
+| 8 | Statistics in practice: trusting the data, three full case studies, and a capstone analysis tool | 4 |
 
 ### How a lesson works
 
@@ -110,5 +112,5 @@ python -m http.server 8000
 - [x] Python track
 - [ ] Accounts, points and a leaderboard
 - [ ] A full testing pass over every lesson, and a teaching-depth pass on the SQL track
-- [ ] Statistics and Probability: Modules 5 to 8 (Modules 1 to 4 are live)
+- [x] Statistics and Probability track
 - [ ] The remaining tracks: Analyst Foundations, Spreadsheets, Visualisation and Storytelling, Advanced Analytics and The Professional Analyst
