@@ -383,7 +383,13 @@ for table, outcome, group_column, a, b in questions:
         count += 1
 print(p_values, count)
 `],
-    solution: `p_values = []
+  solution: `questions = [
+    (order_book, "returned", "payment_method", "Card", "Mobile Money"),
+    (order_book, "amount", "cancelled", 1, 0),
+    (trips, "transit_days", "year_end_rush", True, False),
+]
+
+p_values = []
 count = 0
 for table, outcome, group_column, a, b in questions:
     result = compare_groups(table, outcome, group_column, a, b, looks=3, show=False)
