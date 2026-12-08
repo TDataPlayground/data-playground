@@ -1508,6 +1508,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd1',
+  file: 'lessons/fd1a.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 1: What Data Analysis Actually Is',
+  lessons: [
+    { id: 'fd-1-1', title: '1.1 Your first morning: what a data analyst really does', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'm2', track: 'sql', title: 'Module 2: SQL Foundations' },
   { id: 'm3', track: 'sql', title: 'Module 3: Joins, the Heart of Relational Analysis' },
