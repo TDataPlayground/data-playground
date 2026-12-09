@@ -1508,22 +1508,7 @@ MODULES.push({
   ]
 });
 
-MODULES.push({
-  id: 'fd1',
-  file: 'lessons/fd1a.js',
-  v: 1,
-  track: 'foundations',
-  title: 'Module 1: What Data Analysis Actually Is',
-  lessons: [
-    { id: 'fd-1-1', title: '1.1 Your first morning: what a data analyst really does', ex: 5 }
-  ]
-});
-
 const PLANNED = [
-  { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
-  { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
-  { id: 'fd3', track: 'foundations', title: 'Module 3: Data Types, Sources and Quality' },
-  { id: 'fd4', track: 'foundations', title: 'Module 4: The Analytics Lifecycle, From Question to Decision' },
   { id: 'm2', track: 'sql', title: 'Module 2: SQL Foundations' },
   { id: 'm3', track: 'sql', title: 'Module 3: Joins, the Heart of Relational Analysis' },
   { id: 'm4', track: 'sql', title: 'Module 4: Subqueries and Nested Logic' },
