@@ -1519,6 +1519,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd1-b',
+  file: 'lessons/fd1b.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 1: What Data Analysis Actually Is',
+  lessons: [
+    { id: 'fd-1-2', title: '1.2 Data, information, insight: the ladder from raw facts to decisions', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
