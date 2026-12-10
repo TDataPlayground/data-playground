@@ -1530,6 +1530,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd1-c',
+  file: 'lessons/fd1c.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 1: What Data Analysis Actually Is',
+  lessons: [
+    { id: 'fd-1-3', title: '1.3 Three jobs, one data team: analyst, scientist and engineer', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
