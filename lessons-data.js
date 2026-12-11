@@ -1552,6 +1552,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd1-e',
+  file: 'lessons/fd1e.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 1: What Data Analysis Actually Is',
+  lessons: [
+    { id: 'fd-1-5', title: '1.5 Think decision first: the habit that changes everything', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
