@@ -1596,6 +1596,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd2-d',
+  file: 'lessons/fd2d.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool',
+  lessons: [
+    { id: 'fd-2-4', title: '2.4 Cover everything, overlap nothing: MECE and issue trees', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
