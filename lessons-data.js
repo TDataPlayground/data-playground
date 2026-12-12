@@ -1585,6 +1585,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd2-c',
+  file: 'lessons/fd2c.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool',
+  lessons: [
+    { id: 'fd-2-3', title: '2.3 Defining success: the metric and the threshold', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
