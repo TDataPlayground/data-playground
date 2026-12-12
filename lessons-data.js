@@ -1574,6 +1574,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd2-b',
+  file: 'lessons/fd2b.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool',
+  lessons: [
+    { id: 'fd-2-2', title: '2.2 From a vague request to a clear question', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
