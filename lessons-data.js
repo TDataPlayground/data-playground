@@ -1618,6 +1618,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd2-f',
+  file: 'lessons/fd2f.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool',
+  lessons: [
+    { id: 'fd-2-6', title: '2.6 Is this worth your time? The checklist, and your capstone', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
