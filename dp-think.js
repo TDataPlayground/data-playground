@@ -1,4 +1,4 @@
-/* dp-think.js (v1)
+/* dp-think.js (v2)
    Thinking exercises for lessons that set  lang: 'thinking'.
    No SQL or Python engine is started for these lessons.
 
@@ -12,6 +12,11 @@
    kind: 'rubric'  minWords: 25   criteria: ['point 1', ...]   pass: 3   (written answer, self-checked)
 
    Every kind also has:  hints: ['nudge', 'stronger nudge']   solution: 'HTML shown by Show answer'
+
+   v2: written (rubric) answers are saved in this browser (localStorage key dp_think_answers) and
+   restored next time. A rubric exercise may also set
+   showEarlier: [{ id: 'fd-1-5-ex5', label: 'Your Lesson 1.5 framing document' }, ...]
+   to show the learner's earlier saved answers above the answer box, with a button to copy them in.
 */
 (function () {
   'use strict';
@@ -33,6 +38,9 @@
     .th-model { background: #0b1d3a; border-left: 4px solid #81c784; border-radius: 6px; padding: 10px 14px; margin: 8px 0; color: #cfd8e3; font-size: 0.94rem; }
     .th-model p { margin: 0 0 10px; }
     .th-crit { margin: 8px 0; }
+    .th-earlier { background: #0b1d3a; border: 1px solid #1f3a66; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+    .th-earlier summary { cursor: pointer; color: #4fc3f7; font-weight: bold; font-size: 0.93rem; }
+    .th-saved { white-space: normal; background: #08162d; border-left: 4px solid #4fc3f7; border-radius: 6px; padding: 8px 12px; margin: 6px 0 10px; color: #cfd8e3; font-size: 0.9rem; line-height: 1.5; }
   `;
 
   function addStyle() {
@@ -44,6 +52,20 @@
   }
 
   const esc = t => escHtml(String(t));
+
+  // Written answers are kept in this browser only. Every call is wrapped, so a blocked or full
+  // localStorage never breaks a lesson.
+  const STORE_KEY = 'dp_think_answers';
+  function loadAnswers() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveAnswer(id, text) {
+    try {
+      const all = loadAnswers();
+      if (text && text.trim()) all[id] = text; else delete all[id];
+      localStorage.setItem(STORE_KEY, JSON.stringify(all));
+    } catch (e) { /* ignore */ }
+  }
 
   // Same shuffle every time for the same exercise id, so a learner sees a stable layout.
   function seeded(n, seed) {
@@ -208,7 +230,12 @@
     const count = document.createElement('div');
     count.className = 'th-count';
     count.textContent = '0 words (aim for at least ' + need + ')';
-    ta.addEventListener('input', function () { count.textContent = wordCount(ta.value) + ' words (aim for at least ' + need + ')'; });
+    const savedText = loadAnswers()[s.id];
+    if (savedText) { ta.value = savedText; count.textContent = wordCount(savedText) + ' words (aim for at least ' + need + ')'; }
+    ta.addEventListener('input', function () {
+      count.textContent = wordCount(ta.value) + ' words (aim for at least ' + need + ')';
+      saveAnswer(s.id, ta.value);
+    });
     host.appendChild(ta);
     host.appendChild(count);
     const critBox = document.createElement('div');
@@ -235,6 +262,34 @@
     };
   }
 
+  // Shows the learner's earlier saved answers (see showEarlier), with a button to copy them in.
+  function fillEarlier(el, s) {
+    const box = el.querySelector('.th-earlier-body');
+    if (!box) return;
+    const answers = loadAnswers();
+    let any = false, html = '';
+    s.showEarlier.forEach(function (it) {
+      const t = answers[it.id];
+      html += '<p><b>' + esc(it.label) + '</b></p>';
+      if (t && t.trim()) { any = true; html += '<div class="th-saved">' + esc(t).replace(/\n/g, '<br>') + '</div>'; }
+      else html += '<p><i>Not written yet. You can write this part fresh below.</i></p>';
+    });
+    if (any) html += '<button class="alt th-copy">Copy these into my answer box</button>';
+    box.innerHTML = html;
+    const btn = box.querySelector('.th-copy');
+    if (btn) btn.addEventListener('click', function () {
+      const ta = el.querySelector('textarea.th-write');
+      if (!ta) return;
+      let text = ta.value ? ta.value.trim() + '\n\n' : '';
+      s.showEarlier.forEach(function (it) {
+        const t = answers[it.id];
+        if (t && t.trim()) text += it.label + ':\n' + t.trim() + '\n\n';
+      });
+      ta.value = text.trim();
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
+
   const KINDS = { sort: initSort, order: initOrder, pick: initPick, rubric: initRubric };
 
   function build(el, s) {
@@ -246,7 +301,9 @@
     const hints = s.hints || (s.hint ? [s.hint] : []);
     let h = '<div class="tag">Your turn</div>';
     if (s.title) h += '<h3>' + esc(s.title) + '</h3>';
-    h += '<div class="body">' + s.body + '</div><div class="think"></div>';
+    h += '<div class="body">' + s.body + '</div>';
+    if (s.showEarlier && s.showEarlier.length) h += '<details class="th-earlier"><summary>Your earlier answers, saved in this browser</summary><div class="th-earlier-body"></div></details>';
+    h += '<div class="think"></div>';
     h += '<div class="btns"><button class="check">Check my answer</button>';
     if (hints.length) h += '<button class="hintBtn alt">Hint</button>';
     h += '<button class="solBtn alt">Show answer</button></div>';
@@ -256,6 +313,7 @@
     if (progress[s.id]) el.querySelector('.tag').textContent = 'Your turn \u00b7 Solved \u2713';
 
     const check = init(el, s);
+    if (s.showEarlier && s.showEarlier.length) fillEarlier(el, s);
     el.querySelector('.check').addEventListener('click', check);
 
     const hb = el.querySelector('.hintBox');
