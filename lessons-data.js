@@ -1629,6 +1629,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd3',
+  file: 'lessons/fd3a.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 3: Data Types, Sources and Quality',
+  lessons: [
+    { id: 'fd-3-1', title: '3.1 Kinds of data: what you can and cannot do with each column', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
