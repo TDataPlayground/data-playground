@@ -1640,6 +1640,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd3-b',
+  file: 'lessons/fd3b.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 3: Data Types, Sources and Quality',
+  lessons: [
+    { id: 'fd-3-2', title: '3.2 How data is structured: tables, keys, and “what does one row stand for?”', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
