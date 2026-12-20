@@ -1673,6 +1673,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd3-e',
+  file: 'lessons/fd3e.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 3: Data Types, Sources and Quality',
+  lessons: [
+    { id: 'fd-3-5', title: '3.5 The audit and the Data Quality Report', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
