@@ -1662,6 +1662,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd3-d',
+  file: 'lessons/fd3d.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 3: Data Types, Sources and Quality',
+  lessons: [
+    { id: 'fd-3-4', title: '3.4 Five ways data goes wrong, plus a sixth', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
