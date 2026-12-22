@@ -1728,6 +1728,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd4-e',
+  file: 'lessons/fd4e.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 4: The Analytics Lifecycle, From Question to Decision',
+  lessons: [
+    { id: 'fd-4-5', title: '4.5 Capstone: the lifecycle plan for the TradeFlow board report', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
