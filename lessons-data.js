@@ -1717,6 +1717,17 @@ MODULES.push({
   ]
 });
 
+MODULES.push({
+  id: 'fd4-d',
+  file: 'lessons/fd4d.js',
+  v: 1,
+  track: 'foundations',
+  title: 'Module 4: The Analytics Lifecycle, From Question to Decision',
+  lessons: [
+    { id: 'fd-4-4', title: '4.4 Communicate and support the decision: Stages 6 and 7', ex: 5 }
+  ]
+});
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
