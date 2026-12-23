@@ -1739,6 +1739,8 @@ MODULES.push({
   ]
 });
 
+MODULES.push({ id: 'sh1', file: 'lessons/sh1c.js', v: 1, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-3', title: '1.3 Cell references: what moves and what stays', ex: 2 }] });
+
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
   { id: 'fd2', track: 'foundations', title: 'Module 2: The Analyst Mindset, How to Think Before You Touch Any Tool' },
