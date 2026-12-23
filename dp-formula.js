@@ -18,10 +18,13 @@
     COUNTA: a => a.flat().filter(v => v !== '').length,
     MEDIAN: a => { const n = nums(a).sort((x, y) => x - y), m = n.length >> 1; return !n.length ? fail('#VALUE!') : n.length % 2 ? n[m] : (n[m - 1] + n[m]) / 2; },
     ROUND: a => { const f = 10 ** num(a[1] || 0), x = num(a[0]); return Math.sign(x) * Math.round(Math.abs(x) * f + 1e-9) / f; },
+    IFS: a => { for (let i = 0; i < a.length; i += 2) if (typeof a[i] === 'boolean' ? a[i] : num(a[i]) !== 0) return a[i + 1] ?? fail('#N/A'); return fail('#N/A'); },
+    AND: a => a.every(v => typeof v === 'boolean' ? v : num(v) !== 0),
+    OR: a => a.some(v => typeof v === 'boolean' ? v : num(v) !== 0),
     IF: a => (typeof a[0] === 'boolean' ? a[0] : num(a[0]) !== 0) ? a[1] : (a.length > 2 ? a[2] : false)
   };
   function tokens(s) {
-    const out = []; TOKEN.lastIndex = 0; s = s.trimEnd();
+    const out = []; TOKEN.lastIndex = 0; s = s.replace(/[“”]/g, '"').trimEnd();
     while (TOKEN.lastIndex < s.length) {
       const m = TOKEN.exec(s) || fail('#ERROR!');
       if (m[1]) out.push({ v: m[1].slice(1, -1).replace(/""/g, '"') });
