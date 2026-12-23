@@ -1738,7 +1738,7 @@ MODULES.push({
     { id: 'fd-4-5', title: '4.5 Capstone: the lifecycle plan for the TradeFlow board report', ex: 5 }
   ]
 });
-
+MODULES.push({ id: 'sh1-a', file: 'lessons/sh1a.js', v: 2, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-1', title: '1.1 The grid: cells, addresses, formulas and ranges', ex: 5 }] });
 MODULES.push({ id: 'sh1', file: 'lessons/sh1c.js', v: 1, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-3', title: '1.3 Cell references: what moves and what stays', ex: 2 }] });
 
 const PLANNED = [
