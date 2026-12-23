@@ -16,6 +16,7 @@
     MAX: a => nums(a).length ? Math.max(...nums(a)) : 0,
     COUNT: a => a.flat().filter(v => typeof v === 'number').length,
     COUNTA: a => a.flat().filter(v => v !== '').length,
+    MEDIAN: a => { const n = nums(a).sort((x, y) => x - y), m = n.length >> 1; return !n.length ? fail('#VALUE!') : n.length % 2 ? n[m] : (n[m - 1] + n[m]) / 2; },
     ROUND: a => { const f = 10 ** num(a[1] || 0), x = num(a[0]); return Math.sign(x) * Math.round(Math.abs(x) * f + 1e-9) / f; },
     IF: a => (typeof a[0] === 'boolean' ? a[0] : num(a[0]) !== 0) ? a[1] : (a.length > 2 ? a[2] : false)
   };
