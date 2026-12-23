@@ -66,7 +66,7 @@
           if (String(cells[at] || '')[0] !== '=') return say(false, at + ' needs a formula. A formula starts with =.');
           const got = DPF.evaluate(cells, at);
           if (!same(got, DPF.evaluate(answer, at))) return say(false, at + ' shows ' + (show(got) === '' ? 'nothing' : show(got)) + ', which is not right yet. Click it and check which cells its formula uses.');
-          if (!same(DPF.evaluate({ ...cells, ...s.vary }, at), DPF.evaluate({ ...answer, ...s.vary }, at))) return say(false, at + ' shows the right number, but it does not use the rate cell correctly.');
+          if (!same(DPF.evaluate({ ...cells, ...s.vary }, at), DPF.evaluate({ ...answer, ...s.vary }, at))) return say(false, at + ' looks right, but your formula is not taking it from the correct cells.');
         }
         say(true, 'Correct! Nicely done.');
         progress[s.id] = true; saveProgress(); solved(); updateProgress();
