@@ -9,6 +9,7 @@
   const literal = r => r === '' ? '' : !isNaN(Number(r)) ? Number(r) : r;
   const nums = args => args.flatMap(a => Array.isArray(a) ? a.filter(v => typeof v === 'number') : [num(a)]);
   const sum = a => a.reduce((x, y) => x + y, 0);
+  const same = (a, b) => typeof a === 'string' && typeof b === 'string' ? a.toLowerCase() === b.toLowerCase() : a === b;
   const FN = {
     SUM: a => sum(nums(a)),
     AVERAGE: a => { const n = nums(a); return n.length ? sum(n) / n.length : fail('#DIV/0!'); },
@@ -18,6 +19,8 @@
     COUNTA: a => a.flat().filter(v => v !== '').length,
     MEDIAN: a => { const n = nums(a).sort((x, y) => x - y), m = n.length >> 1; return !n.length ? fail('#VALUE!') : n.length % 2 ? n[m] : (n[m - 1] + n[m]) / 2; },
     ROUND: a => { const f = 10 ** num(a[1] || 0), x = num(a[0]); return Math.sign(x) * Math.round(Math.abs(x) * f + 1e-9) / f; },
+    VLOOKUP: ([key, table, col, approx = true]) => { let hit = -1; for (let i = 0; i < table.length; i += table.w) { if (!approx && same(table[i], key)) { hit = i; break; } if (approx && table[i] <= key) hit = i; } if (hit < 0) fail('#N/A'); return col >= 1 && col <= table.w ? table[hit + col - 1] : fail('#REF!'); },
+    XLOOKUP: a => { const i = a[1].findIndex(v => same(v, a[0])); return i >= 0 ? a[2][i] : a.length > 3 ? a[3] : fail('#N/A'); },
     IFS: a => { for (let i = 0; i < a.length; i += 2) if (typeof a[i] === 'boolean' ? a[i] : num(a[i]) !== 0) return a[i + 1] ?? fail('#N/A'); return fail('#N/A'); },
     AND: a => a.every(v => typeof v === 'boolean' ? v : num(v) !== 0),
     OR: a => a.some(v => typeof v === 'boolean' ? v : num(v) !== 0),
@@ -46,7 +49,7 @@
     function range(a, b) {
       const p = a.match(REF), q = b.match(REF), out = [];
       const cs = [colNum(p[2]), colNum(q[2])].sort((x, y) => x - y), rs = [+p[4], +q[4]].sort((x, y) => x - y);
-      for (let r = rs[0]; r <= rs[1]; r++) for (let c = cs[0]; c <= cs[1]; c++) out.push(get(colName(c) + r));
+      for (let r = rs[0]; r <= rs[1]; r++) for (let c = cs[0]; c <= cs[1]; c++) out.push(get(colName(c) + r)); out.w = cs[1] - cs[0] + 1;
       return out;
     }
     function atom() {
