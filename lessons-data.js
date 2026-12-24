@@ -1745,38 +1745,6 @@ MODULES.push({ id: 'sh1-d', file: 'lessons/sh1d.js', v: 1, track: 'spreadsheets'
 MODULES.push({ id: 'sh1-e', file: 'lessons/sh1e.js', v: 1, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-5', title: '1.5 Decisions: IF, IFS, AND, OR', ex: 5 }] });
 MODULES.push({ id: 'sh1-f', file: 'lessons/sh1f.js', v: 1, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-6', title: '1.6 Lookups: VLOOKUP and XLOOKUP', ex: 5 }] });
 MODULES.push({ id: 'sh1-g', file: 'lessons/sh1g.js', v: 1, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-7', title: '1.7 Text functions: cleaning and reshaping words', ex: 5 }] });
-/* ────────────────────────────────────────────────────────────────────
-   1‑8 – Dates module (appears on the learning‑path card)
-   ──────────────────────────────────────────────────────────────────── */
-{
-  id: "1-8",                // unique module id – must match the push below
-  file: "1-8a",             // the JS file that will register the lesson(s)
-  v: 1,                     // version – bump later if you change the module
-  track: "Spreadsheets",
-  title: "Dates",
-  lessons: [
-    {
-      id: "1-8a",          // lesson id – unique inside the module
-      title: "TODAY and NOW",
-      ex: 5               // how many exercises this lesson has
-    }
-  ]
-},
-
-MODULES.push({
-  id: "1-8",
-  file: "1-8a",
-  v: 1,
-  track: "Spreadsheets",
-  title: "Dates",
-  lessons: [
-    {
-      id: "1-8a",
-      title: "TODAY and NOW",
-      ex: 5
-    }
-  ]
-});
 
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
