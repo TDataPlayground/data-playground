@@ -103,4 +103,43 @@
       });
     }
   };
+  /* --------------------------------------------------------------
+   Date‑functions for Lesson 1.8 (Spreadsheets)
+   -------------------------------------------------------------- */
+FN.TODAY   = () => "31-12-2026";          // fixed report date
+FN.NOW     = () => "31-12-2026";
+FN.YEAR    = a => {
+                const s = String(a[0]);
+                const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                return m ? m[1] : null;          // four‑digit year
+             };
+FN.MONTH   = a => {
+                const s = String(a[0]);
+                const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                return m ? +m[2] : null;          // 1‑12
+             };
+FN.DAY     = a => {
+                const s = String(a[0]);
+                const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+                return m ? +m[3] : null;          // 1‑31
+             };
+FN.DATEDIF = a => {
+                // a = [startDateStr, endDateStr, unitStr]
+                const start = String(a[0]);
+                const end   = String(a[1]);
+                const unit  = String(a[2]);
+                const s = start.match(/(\d{4})-(\d{2})-(\d{2})/);
+                const e = end   .match(/(\d{4})-(\d{2})-(\d{2})/);
+                if (!s || !e) return null;
+                const startMs = new Date(s[1], s[2]-1, s[3]).getTime();
+                const endMs   = new Date(e[1], e[2]-1, e[3]).getTime();
+                const diffMs  = endMs - startMs;
+                const diffDays = Math.floor(diffMs/(1000*60*60*24));
+                switch (unit){
+                  case 'd': return diffDays;
+                  case 'm': return Math.floor(diffDays/30);   // approximate month
+                  case 'y': return Math.floor(diffDays/365);  // approximate year
+                  default:  return null;
+                }
+             };
 })(typeof window !== 'undefined' ? window : globalThis);
