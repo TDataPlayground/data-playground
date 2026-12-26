@@ -39,6 +39,25 @@
     OR: a => a.some(v => typeof v === 'boolean' ? v : num(v) !== 0),
     IF: a => (typeof a[0] === 'boolean' ? a[0] : num(a[0]) !== 0) ? a[1] : (a.length > 2 ? a[2] : false)
   };
+    // Conditional totals (lesson 1.9)
+  const meets = (v, c) => {
+    const [, op = '=', t] = String(c).match(/^(<=|>=|<>|<|>|=)?(.*)$/);
+    const isNum = t !== '' && !isNaN(Number(t));
+    if (isNum && typeof v !== 'number') return op === '<>';
+    const a = isNum ? v : String(v).toLowerCase(), b = isNum ? Number(t) : t.toLowerCase();
+    return op === '=' ? a === b : op === '<>' ? a !== b : op === '>' ? a > b : op === '<' ? a < b : op === '>=' ? a >= b : a <= b;
+  };
+  const where = p => p[0].map((_, i) => i).filter(i => p.every((r, j) => j % 2 === 1 || meets(r[i], p[j + 1])));
+  const picked = (vals, rows) => rows.map(i => vals[i]).filter(v => typeof v === 'number');
+  const mean = n => n.length ? sum(n) / n.length : fail('#DIV/0!');
+  Object.assign(FN, {
+    COUNTIF: a => where(a).length,
+    COUNTIFS: a => where(a).length,
+    SUMIF: ([r, c, s = r]) => sum(picked(s, where([r, c]))),
+    SUMIFS: ([s, ...p]) => sum(picked(s, where(p))),
+    AVERAGEIF: ([r, c, s = r]) => mean(picked(s, where([r, c]))),
+    AVERAGEIFS: ([s, ...p]) => mean(picked(s, where(p)))
+  });
   function tokens(s) {
     const out = []; TOKEN.lastIndex = 0; s = s.replace(/[“”]/g, '"').trimEnd();
     while (TOKEN.lastIndex < s.length) {
