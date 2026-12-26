@@ -5,7 +5,10 @@
   const fail = c => { throw { code: c }; };
   const colNum = s => [...s].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0);
   const colName = n => n > 26 ? colName(Math.floor((n - 1) / 26)) + colName((n - 1) % 26 + 1) : String.fromCharCode(64 + n);
-  const num = v => { const n = typeof v === 'string' && v.trim() === '' ? (v === '' ? 0 : NaN) : Number(v); return isNaN(n) ? fail('#VALUE!') : n; };
+  const isDate = v => /^\d{4}-\d\d-\d\d$/.test(v);
+  const part = (v, i) => isDate(v) ? Number(v.split('-')[i]) : fail('#VALUE!');
+  const stamp = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString(); };
+  const num = v => { if (isDate(v)) return (Date.parse(v) - Date.UTC(1899, 11, 30)) / 864e5; const n = typeof v === 'string' && v.trim() === '' ? (v === '' ? 0 : NaN) : Number(v); return isNaN(n) ? fail('#VALUE!') : n; };
   const literal = r => r === '' ? '' : !isNaN(Number(r)) ? Number(r) : r;
   const nums = args => args.flatMap(a => Array.isArray(a) ? a.filter(v => typeof v === 'number') : [num(a)]);
   const sum = a => a.reduce((x, y) => x + y, 0);
@@ -19,6 +22,9 @@
     COUNTA: a => a.flat().filter(v => v !== '').length,
     MEDIAN: a => { const n = nums(a).sort((x, y) => x - y), m = n.length >> 1; return !n.length ? fail('#VALUE!') : n.length % 2 ? n[m] : (n[m - 1] + n[m]) / 2; },
     ROUND: a => { const f = 10 ** num(a[1] || 0), x = num(a[0]); return Math.sign(x) * Math.round(Math.abs(x) * f + 1e-9) / f; },
+    TODAY: () => stamp().slice(0, 10), NOW: () => stamp().slice(0, 16).replace('T', ' '),
+    YEAR: a => part(a[0], 0), MONTH: a => part(a[0], 1), DAY: a => part(a[0], 2),
+    DATEDIF: ([s, e, u]) => { const days = num(e) - num(s); if (days < 0) fail('#NUM!'); if (String(u).toUpperCase() === 'D') return days; const m = (part(e, 0) - part(s, 0)) * 12 + part(e, 1) - part(s, 1) - (part(e, 2) < part(s, 2) ? 1 : 0); return String(u).toUpperCase() === 'M' ? m : String(u).toUpperCase() === 'Y' ? Math.floor(m / 12) : fail('#NUM!'); },
     TRIM: a => String(a[0]).replace(/ +/g, ' ').replace(/^ | $/g, ''),
     UPPER: a => String(a[0]).toUpperCase(), LOWER: a => String(a[0]).toLowerCase(), LEN: a => String(a[0]).length,
     PROPER: a => String(a[0]).toLowerCase().replace(/(^|[^a-z])([a-z])/g, (m, p, c) => p + c.toUpperCase()),
