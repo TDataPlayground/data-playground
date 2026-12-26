@@ -1747,6 +1747,7 @@ MODULES.push({ id: 'sh1-f', file: 'lessons/sh1f.js', v: 1, track: 'spreadsheets'
 MODULES.push({ id: 'sh1-g', file: 'lessons/sh1g.js', v: 1, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-7', title: '1.7 Text functions: cleaning and reshaping words', ex: 5 }] });
 MODULES.push({ id: 'sh1-h', file: 'lessons/sh1h.js', v: 1, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-8', title: '1.8 Dates: working with time', ex: 5 }] });
 MODULES.push({ id: 'sh1-i', file: 'lessons/sh1i.js', v: 1, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-9', title: '1.9 Conditional totals: COUNTIF, SUMIF, AVERAGEIF', ex: 5 }] });
+MODULES.push({ id: 'sh1-j', file: 'lessons/sh1j.js', v: 1, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-10', title: '1.10 Capstone: the order summary report', ex: 6 }] });
 
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
