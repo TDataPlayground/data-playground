@@ -58,6 +58,35 @@
     AVERAGEIF: ([r, c, s = r]) => mean(picked(s, where([r, c]))),
     AVERAGEIFS: ([s, ...p]) => mean(picked(s, where(p)))
   });
+  // Functions that return many cells (lesson 1.11)
+  const rowsOf = a => { const w = a.w || 1, out = []; for (let i = 0; i < a.length; i += w) out.push(a.slice(i, i + w)); return out; };
+  const block = (rows, w) => { if (!rows.length) fail('#N/A'); const out = rows.flat(); out.w = w; return out; };
+  Object.assign(FN, {
+    FILTER: ([data, ...tests]) => block(rowsOf(data).filter((r, i) => tests.every(t => t[i] === true)), data.w || 1),
+    SORT: ([data, col = 1, up = true]) => block(rowsOf(data).sort((x, y) => { const a = x[col - 1], b = y[col - 1], d = a < b ? -1 : a > b ? 1 : 0; return up && up !== 0 ? d : -d; }), data.w || 1),
+    UNIQUE: ([data]) => { const seen = new Set(); return block(rowsOf(data).filter(r => { const k = JSON.stringify(r).toLowerCase(); return !seen.has(k) && seen.add(k); }), data.w || 1); }
+  });
+  const SPILL = /^=.*\b(FILTER|SORT|UNIQUE)\s*\(/i;
+  const at = a => { const m = a.match(/^([A-Z]+)(\d+)$/); return [colNum(m[1]), +m[2]]; };
+  const filled = (cells, a) => String(cells[a] ?? '') !== '';
+  // The cell's value, including results that spill over from a FILTER, SORT or UNIQUE formula
+  function shown(cells, addr) {
+    const own = filled(cells, addr);
+    if (own && !SPILL.test(cells[addr])) return value(cells, addr, new Set());
+    const [col, row] = at(addr);
+    for (const key of own ? [addr] : Object.keys(cells).filter(k => SPILL.test(cells[k]))) {
+      const [c, r] = at(key);
+      if (col < c || row < r) continue;
+      let out;
+      try { out = value(cells, key, new Set(), true); } catch (e) { if (own) throw e; continue; }
+      if (!Array.isArray(out)) { if (own) return out; continue; }
+      const w = out.w || 1, h = out.length / w;
+      const blocked = out.some((v, i) => i && filled(cells, colName(c + i % w) + (r + Math.floor(i / w))));
+      if (blocked) { if (own) fail('#REF!'); continue; }
+      if (col < c + w && row < r + h) return out[(row - r) * w + col - c];
+    }
+    return own ? value(cells, addr, new Set()) : '';
+  }
   function tokens(s) {
     const out = []; TOKEN.lastIndex = 0; s = s.replace(/[“”]/g, '"').trimEnd();
     while (TOKEN.lastIndex < s.length) {
@@ -70,7 +99,7 @@
     }
     return out;
   }
-  function value(cells, addr, seen) {
+  function value(cells, addr, seen, whole) {
     const raw = String(cells[addr] ?? '');
     if (raw[0] !== '=') return literal(raw);
     if (seen.has(addr)) fail('#REF!');
@@ -89,6 +118,7 @@
       if ('v' in k) return k.v;
       if (k.ref) { if (eat(':')) { const e = t[i++]; return e && e.ref ? range(k.ref, e.ref) : fail('#ERROR!'); } return get(k.ref); }
       if (k.name === 'TRUE' || k.name === 'FALSE') return k.name === 'TRUE';
+      if (k.name === 'IFERROR') return ifError();
       if (k.name) {
         if (!FN[k.name]) fail('#NAME?');
         if (!eat('(')) fail('#ERROR!');
@@ -99,6 +129,23 @@
       if (k.op === '(') { const v = compare(); if (!eat(')')) fail('#ERROR!'); return v; }
       fail('#ERROR!');
     }
+    function ifError() {
+      if (!eat('(')) fail('#ERROR!');
+      const start = i, before = [...seen];
+      let v, bad = false;
+      try { v = one(compare()); } catch (e) {
+        if (!e.code) throw e;
+        bad = true; seen.clear(); before.forEach(a => seen.add(a));
+        for (i = start; t[i]; i++) {
+          let depth = 0;
+          for (let j = start; j < i; j++) depth += t[j].op === '(' ? 1 : t[j].op === ')' ? -1 : 0;
+          if (depth === 0 && (t[i].op === ',' || t[i].op === ')')) break;
+        }
+      }
+      const other = eat(',') ? compare() : '';
+      if (!eat(')')) fail('#ERROR!');
+      return bad ? other : v;
+    }
     const one = v => Array.isArray(v) ? fail('#VALUE!') : v;
     const unary = () => eat('-') ? -num(one(unary())) : eat('+') ? unary() : atom();
     const chain = (next, ops, f) => () => { let a = next(), o; while ((o = eat(...ops))) a = f(o, one(a), one(next())); return a; };
@@ -106,19 +153,28 @@
     const times = chain(power, ['*', '/'], (o, a, b) => o === '*' ? num(a) * num(b) : num(b) === 0 ? fail('#DIV/0!') : num(a) / num(b));
     const plus = chain(times, ['+', '-'], (o, a, b) => o === '+' ? num(a) + num(b) : num(a) - num(b));
     const join = chain(plus, ['&'], (o, a, b) => String(a) + String(b));
-    const compare = chain(join, ['=', '<>', '<', '>', '<=', '>='], (o, a, b) => {
+    const test = (o, a, b) => {
       if (typeof a === 'string') a = a.toLowerCase();
       if (typeof b === 'string') b = b.toLowerCase();
       return o === '=' ? a === b : o === '<>' ? a !== b : o === '<' ? a < b : o === '>' ? a > b : o === '<=' ? a <= b : a >= b;
-    });
-    const result = one(compare());
+    };
+    function compare() {
+      let a = join(), o;
+      while ((o = eat('=', '<>', '<', '>', '<=', '>='))) {
+        const b = join(), op = o;
+        a = Array.isArray(a) ? a.map(x => test(op, x, one(b))) : test(op, a, one(b));
+      }
+      return a;
+    }
+    const result = compare();
     if (i < t.length) fail('#ERROR!');
     seen.delete(addr);
-    return result;
+    if (!Array.isArray(result)) return result;
+    return whole ? result : result.length ? result[0] : '';
   }
   root.DPF = {
     colNum, colName,
-    evaluate(cells, addr) { try { return value(cells, addr, new Set()); } catch (e) { return e.code || '#ERROR!'; } },
+    evaluate(cells, addr) { try { return shown(cells, addr); } catch (e) { return e.code || '#ERROR!'; } },
     shift(formula, down, right) {
       return formula.replace(/"(?:[^"]|"")*"|\$?[A-Z]{1,2}\$?[1-9]\d*/gi, m => {
         if (m[0] === '"') return m;
