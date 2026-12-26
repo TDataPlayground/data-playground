@@ -48,9 +48,10 @@
     q('.fill').addEventListener('click', () => {
       commit();
       const [c, r] = split(sel);
-      if (!cells[sel] || r >= rows.length) return say(false, 'Select a filled cell above the last data row, then copy down.');
-      for (let n = r + 1; n <= rows.length; n++) cells[DPF.colName(c) + n] = cells[sel][0] === '=' ? DPF.shift(cells[sel], n - r, 0) : cells[sel];
-      say(true, 'Copied down to row ' + rows.length + '.');
+      const end = s.target && s.target.includes(':') ? split(s.target.split(':')[1])[1] : rows.length;
+      if (!cells[sel] || r >= end) return say(false, 'Select a filled cell above the last data row, then copy down.');
+      for (let n = r + 1; n <= end; n++) cells[DPF.colName(c) + n] = cells[sel][0] === '=' ? DPF.shift(cells[sel], n - r, 0) : cells[sel];
+      say(true, 'Copied down to row ' + end + '.');
       paint();
     });
     if (ex) {
