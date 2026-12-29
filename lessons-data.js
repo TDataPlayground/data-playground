@@ -1756,6 +1756,7 @@ MODULES.push({ id: 'sh2-d', file: 'lessons/sh2d.js', v: 1, track: 'spreadsheets'
 MODULES.push({ id: 'sh2-e', file: 'lessons/sh2e.js', v: 1, track: 'spreadsheets', title: 'Module 2: Data Cleaning', lessons: [{ id: 'sh-2-5', title: '2.5 Text that should be numbers and dates', ex: 5 }] });
 MODULES.push({ id: 'sh2-f', file: 'lessons/sh2f.js', v: 1, track: 'spreadsheets', title: 'Module 2: Data Cleaning', lessons: [{ id: 'sh-2-6', title: '2.6 New columns and final checks', ex: 5 }] });
 MODULES.push({ id: 'sh2-g', file: 'lessons/sh2g.js', v: 1, track: 'spreadsheets', title: 'Module 2: Data Cleaning', lessons: [{ id: 'sh-2-7', title: '2.7 Capstone: clean it and prove it', ex: 4 }] });
+MODULES.push({ id: 'sh3-a', file: 'lessons/sh3a.js', v: 1, track: 'spreadsheets', title: 'Module 3: Analysis and Summaries', lessons: [{ id: 'sh-3-1', title: '3.1 Which markets are strongest?', ex: 5 }] });
 
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
