@@ -23,6 +23,7 @@
     MEDIAN: a => { const n = nums(a).sort((x, y) => x - y), m = n.length >> 1; return !n.length ? fail('#VALUE!') : n.length % 2 ? n[m] : (n[m - 1] + n[m]) / 2; },
     ROUND: a => { const f = 10 ** num(a[1] || 0), x = num(a[0]); return Math.sign(x) * Math.round(Math.abs(x) * f + 1e-9) / f; },
     COUNTBLANK: a => a[0].filter(v => v === '').length,
+    EXACT: a => String(a[0]) === String(a[1]),
     TODAY: () => stamp().slice(0, 10), NOW: () => stamp().slice(0, 16).replace('T', ' '),
     YEAR: a => part(a[0], 0), MONTH: a => part(a[0], 1), DAY: a => part(a[0], 2),
     DATEDIF: ([s, e, u]) => { const days = num(e) - num(s); if (days < 0) fail('#NUM!'); if (String(u).toUpperCase() === 'D') return days; const m = (part(e, 0) - part(s, 0)) * 12 + part(e, 1) - part(s, 1) - (part(e, 2) < part(s, 2) ? 1 : 0); return String(u).toUpperCase() === 'M' ? m : String(u).toUpperCase() === 'Y' ? Math.floor(m / 12) : fail('#NUM!'); },
