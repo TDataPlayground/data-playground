@@ -1751,6 +1751,7 @@ MODULES.push({ id: 'sh1-j', file: 'lessons/sh1j.js', v: 1, track: 'spreadsheets'
 MODULES.push({ id: 'sh1-k', file: 'lessons/sh1k.js', v: 1, track: 'spreadsheets', title: 'Module 1: Spreadsheet Fundamentals', lessons: [{ id: 'sh-1-11', title: '1.11 Lists that build themselves: UNIQUE, FILTER, SORT, IFERROR', ex: 5 }] });
 MODULES.push({ id: 'sh2-a', file: 'lessons/sh2a.js', v: 1, track: 'spreadsheets', title: 'Module 2: Data Cleaning', lessons: [{ id: 'sh-2-1', title: '2.1 Before you clean: keep the raw copy and audit', ex: 5 }] });
 MODULES.push({ id: 'sh2-b', file: 'lessons/sh2b.js', v: 1, track: 'spreadsheets', title: 'Module 2: Data Cleaning', lessons: [{ id: 'sh-2-2', title: '2.2 Duplicates: one customer, counted once', ex: 5 }] });
+MODULES.push({ id: 'sh2-c', file: 'lessons/sh2c.js', v: 1, track: 'spreadsheets', title: 'Module 2: Data Cleaning', lessons: [{ id: 'sh-2-3', title: '2.3 Consistent text: one thing, one spelling', ex: 5 }] });
 
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
