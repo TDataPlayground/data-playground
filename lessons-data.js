@@ -1755,6 +1755,7 @@ MODULES.push({ id: 'sh2-c', file: 'lessons/sh2c.js', v: 1, track: 'spreadsheets'
 MODULES.push({ id: 'sh2-d', file: 'lessons/sh2d.js', v: 1, track: 'spreadsheets', title: 'Module 2: Data Cleaning', lessons: [{ id: 'sh-2-4', title: '2.4 Missing and impossible values', ex: 5 }] });
 MODULES.push({ id: 'sh2-e', file: 'lessons/sh2e.js', v: 1, track: 'spreadsheets', title: 'Module 2: Data Cleaning', lessons: [{ id: 'sh-2-5', title: '2.5 Text that should be numbers and dates', ex: 5 }] });
 MODULES.push({ id: 'sh2-f', file: 'lessons/sh2f.js', v: 1, track: 'spreadsheets', title: 'Module 2: Data Cleaning', lessons: [{ id: 'sh-2-6', title: '2.6 New columns and final checks', ex: 5 }] });
+MODULES.push({ id: 'sh2-g', file: 'lessons/sh2g.js', v: 1, track: 'spreadsheets', title: 'Module 2: Data Cleaning', lessons: [{ id: 'sh-2-7', title: '2.7 Capstone: clean it and prove it', ex: 4 }] });
 
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
