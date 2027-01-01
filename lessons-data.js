@@ -1759,6 +1759,7 @@ MODULES.push({ id: 'sh2-g', file: 'lessons/sh2g.js', v: 1, track: 'spreadsheets'
 MODULES.push({ id: 'sh3-a', file: 'lessons/sh3a.js', v: 1, track: 'spreadsheets', title: 'Module 3: Analysis and Summaries', lessons: [{ id: 'sh-3-1', title: '3.1 Which markets are strongest?', ex: 5 }] });
 MODULES.push({ id: 'sh3-b', file: 'lessons/sh3b.js', v: 1, track: 'spreadsheets', title: 'Module 3: Analysis and Summaries', lessons: [{ id: 'sh-3-2', title: '3.2 Segments: who drives the money?', ex: 5 }] });
 MODULES.push({ id: 'sh3-c', file: 'lessons/sh3c.js', v: 1, track: 'spreadsheets', title: 'Module 3: Analysis and Summaries', lessons: [{ id: 'sh-3-3', title: '3.3 Age groups: volume is not value', ex: 5 }] });
+MODULES.push({ id: 'sh3-d', file: 'lessons/sh3d.js', v: 1, track: 'spreadsheets', title: 'Module 3: Analysis and Summaries', lessons: [{ id: 'sh-3-4', title: '3.4 Two-way tables: two questions at once', ex: 5 }] });
 
 const PLANNED = [
   { id: 'fd1', track: 'foundations', title: 'Module 1: What Data Analysis Actually Is' },
