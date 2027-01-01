@@ -1,0 +1,32 @@
+(function () {
+  const names = ['Nigeria', 'Ghana', 'Kenya', 'South Africa', 'Rwanda'];
+  const base = { O1: 'Country', P1: 'Premium', Q1: 'Standard', R1: 'Basic', O7: 'Total' };
+  names.forEach((n, i) => { base['O' + (i + 2)] = n; });
+  const col = c => { const x = {}; for (let r = 2; r <= 6; r++) x[c + r] = '=COUNTIFS($E$2:$E$61,$O' + r + ',$L$2:$L$61,' + c + '$1)'; x[c + '7'] = '=SUM(' + c + '2:' + c + '6)'; return x; };
+  const S = { S1: 'Total' }; for (let r = 2; r <= 6; r++) S['S' + r] = '=SUM(P' + r + ':R' + r + ')';
+  const cells = (...x) => Object.assign({}, base, ...x);
+  const f = c => '=COUNTIFS($E$2:$E$61,$O2,$L$2:$L$61,' + c + '$1)';
+  LESSONS.push({
+    id: 'sh-3-4', track: 'spreadsheets', lang: 'sheet', sheet: 'tradeflow_ch6_customers_clean', tables: [],
+    title: '3.4 Two-way tables: two questions at once',
+    intro: `Before the meeting Amina asks, “South Africa spends the most, and Premium spends the most. Are those the same people? And what is going on in Ghana?” One-way tables cannot answer that.`,
+    steps: [
+      { type: 'explain', title: 'Crossing two groups', body: `<p>A school timetable crosses days with periods. Each box answers two questions at once: which day and which period.</p><p>A <b>two-way table</b>, also called a <b>matrix</b> or cross-tabulation, puts one category down the side and another across the top. Here: country by segment.</p>` },
+      { type: 'explain', title: 'Two conditions', body: `<p><code>=COUNTIFS($E$2:$E$61,$O2,$L$2:$L$61,P$1)</code></p><p>Count the customers whose country is the one in column O <b>and</b> whose segment is the one in row 1.</p><p>Look at the dollars. <code>$O2</code> locks the <b>column</b>: the country always comes from column O, while the row moves. <code>P$1</code> locks the <b>row</b>: the segment always comes from row 1, while the column can move. In Google Sheets you could write it once and copy it across and down.</p>` },
+      { type: 'exercise', id: 'sh-3-4-ex1', title: 'Premium by country', body: `<p>In <b>P2</b>, count Premium customers for each country. Use the label in P1 and the country in column O. Copy down to row 6.</p>`, cells: cells(), vary: { E2: 'Rwanda' }, select: 'P2', target: 'P2:P6', solution: f('P'), hints: ['Two pairs: country, then segment.', 'Lock the column of O2 and the row of P1.'] },
+      { type: 'exercise', id: 'sh-3-4-ex2', title: 'Standard by country', body: `<p>Do the same for Standard in <b>Q2</b>. Copy down to row 6.</p>`, cells: cells(col('P')), vary: { E2: 'Rwanda' }, select: 'Q2', target: 'Q2:Q6', solution: f('Q'), hints: ['Same formula, with the label in Q1.', 'Q$1 is the segment.'] },
+      { type: 'exercise', id: 'sh-3-4-ex3', title: 'Basic by country', body: `<p>Complete the matrix with Basic in <b>R2</b>. Copy down to row 6.</p>`, cells: cells(col('P'), col('Q')), vary: { E2: 'Rwanda' }, select: 'R2', target: 'R2:R6', solution: f('R'), hints: ['The label is in R1.', 'Country stays $O2.'] },
+      { type: 'exercise', id: 'sh-3-4-ex4', title: 'Row totals', body: `<p>In <b>S2</b>, add the three segments for each country. Copy down to row 6. Do they match the country counts from Lesson 3.1?</p>`, cells: cells(col('P'), col('Q'), col('R'), { S1: 'Total' }), vary: { L2: 'x' }, select: 'S2', target: 'S2:S6', solution: '=SUM(P2:R2)', hints: ['Add across the row.', 'SUM from P to R.'] },
+      { type: 'explain', title: 'Read across, then down', body: `<p><b>South Africa:</b> 7 Premium of 12.<br><b>Ghana:</b> 7 Basic of 12.<br><b>Kenya:</b> 9 Standard of 12.</p><p>Countries with the same customer count have very different mixes. A one-way table hid this.</p>` },
+      { type: 'check', id: 'sh-3-4-c1', body: `<p>Ghana has 7 Basic of 12, Nigeria 4 of 14. Which has the higher proportion of Basic customers?</p>`, options: ['Nigeria', 'Ghana', 'They are equal'], answer: 1, why: ['4 of 14 is about 29%.', '7 of 12 is about 58%.', 'The proportions differ widely.'] },
+      { type: 'exercise', id: 'sh-3-4-ex5', title: 'Premium money by country', body: `<p>Now money, not heads. In <b>T2</b>, total <b>Premium</b> spend for each country. Copy down to row 6.</p>`, cells: cells(col('P'), col('Q'), col('R'), S, { T1: 'Premium spend' }), vary: { E2: 'Rwanda' }, select: 'T2', target: 'T2:T6', solution: '=SUMIFS($K$2:$K$61,$E$2:$E$61,$O2,$L$2:$L$61,"Premium")', hints: ['SUMIFS puts the spend column first.', 'Then country and segment, with "Premium" in quotation marks.'] },
+      { type: 'explain', title: 'The answer', body: `<p>South African Premium customers spent ₦4,481,000. That is about <b>87%</b> of South Africa’s spend and about <b>35%</b> of all spend, from just 7 people.</p><p>So yes, much of the South Africa story and the Premium story is the same small group.</p>` },
+      { type: 'check', id: 'sh-3-4-c2', body: `<p>What is the most useful thing to raise about that?</p>`, options: ['South Africa is safe revenue', 'About a third of all spend rests on 7 customers, so losing a few would hurt', 'Stop serving other countries'], answer: 1, why: ['Few customers means more risk, not less.', 'It names a risk the business can act on.', 'Nothing supports that.'] },
+      { type: 'explain', title: 'Watch-outs', body: `<p><b>Tiny boxes.</b> Splitting 60 people into 15 boxes leaves some with 1. Do not build a theory on one person.<br><b>Reconcile.</b> Segment totals must be 14, 28 and 18, and all boxes must add to 60.<br><b>Why is not shown.</b> The table shows Ghana’s mix, not the reason.</p>` },
+      { type: 'explain', title: 'What you tell Amina', body: `<p>“Seven South African Premium customers account for about 35% of all spend. Ghana is mostly Basic, 7 of 12. I suggest a retention plan for the first group, and asking the Ghana lead why customers stay Basic.”</p>` },
+      { type: 'explain', title: 'What you can do now', body: `<p>You can cross two categories with COUNTIFS and SUMIFS, use mixed references, read proportions and spot a risk.</p>` },
+      { type: 'explain', title: 'Interview questions', body: `<p><b>1. What does a cross-tabulation show?</b><br>How two categories combine.</p><p><b>2. What does $O2 lock?</b><br>Column O, while the row can change.</p><p><b>3. Counts or proportions?</b><br>Proportions when groups differ in size, with counts beside them.</p><p><b>4. What is the risk of many small boxes?</b><br>Patterns from very few records may be chance.</p>` },
+      { type: 'explain', title: 'Coming next', body: `<p>“Who exactly are our top customers?” Next you rank them.</p>` }
+    ]
+  });
+})();
